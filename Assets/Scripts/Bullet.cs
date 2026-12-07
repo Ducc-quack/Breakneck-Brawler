@@ -7,7 +7,8 @@ public class Bullet : MonoBehaviour
     public GameObject bullet;
     public GameObject hitEffect;
     public float activeTime = 3f;
-
+    public int attackDamage = 20;
+    public LayerMask enemyLayer;
     void Update()
     {
         activeTime -= Time.deltaTime;
@@ -18,6 +19,14 @@ public class Bullet : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         GameObject effect = Instantiate(hitEffect, transform.position, Quaternion.identity);
+        if (collision != null && collision.gameObject.CompareTag("Enemy"))
+        {
+            if (collision.gameObject.TryGetComponent(out HealthManager healthManager))
+            {
+                healthManager.TakeDamage(attackDamage);    
+            }
+            
+        }
         Destroy(effect, 5f);
         Destroy(gameObject);
 

@@ -151,3 +151,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bullet: {fileID: 5783704945176956925}
   hitEffect: {fileID: 2576499830642234295, guid: d84920fabc0583e47b63ca74a8d57048, type: 3}
+  activeTime: 3
+  attackDamage: 20
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
