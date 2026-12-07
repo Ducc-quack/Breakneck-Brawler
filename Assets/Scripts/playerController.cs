@@ -17,6 +17,8 @@ public class playerController : MonoBehaviour
     public float dashCooldown = 0.5f;
     public float currentDashCooldown;
     public KeyCode dashKey = KeyCode.LeftShift;
+    public int energyCost;
+    public energyManager energyManager;
     private Vector3 movement;
     private Vector3 mousePos;
     public Rigidbody rb;
@@ -27,11 +29,12 @@ public class playerController : MonoBehaviour
     {
         currentDashCooldown -= Time.deltaTime;
 
-        if (Input.GetKeyDown(dashKey) && !isDashing && currentDashCooldown <= 0)
+        if (Input.GetKeyDown(dashKey) && !isDashing && currentDashCooldown <= 0 && energyManager.currentEnergy > energyCost)
         {
             isDashing = true;
             await Awaitable.WaitForSecondsAsync(dashLength);
             isDashing = false;
+            energyManager.LoseEnergy(energyCost);
             currentDashCooldown = dashCooldown;
         }
 

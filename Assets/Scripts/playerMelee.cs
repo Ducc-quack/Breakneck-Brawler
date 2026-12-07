@@ -11,6 +11,8 @@ public class playerMelee : MonoBehaviour
     public int attackDamage = 20;
     public float attackCooldown=.5f;
     public float currentCooldown;
+    public int energyCost;
+    public energyManager energyManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void OnDrawGizmosSelected()
     {
@@ -20,7 +22,7 @@ public class playerMelee : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && currentCooldown <= 0)
+        if (Input.GetMouseButtonDown(0) && currentCooldown <= 0 && energyManager.currentEnergy > energyCost)
         {
             Collider[] enemiesInRange = Physics.OverlapSphere(attackOrigin.position, attackRadius, enemyMask);
             foreach (var enemy in enemiesInRange)
@@ -28,6 +30,7 @@ public class playerMelee : MonoBehaviour
                 enemy.GetComponentInParent<HealthManager>().TakeDamage(attackDamage);
             }
             currentCooldown = attackCooldown;
+            energyManager.LoseEnergy(energyCost);
         }
         currentCooldown -= Time.deltaTime;
     }
