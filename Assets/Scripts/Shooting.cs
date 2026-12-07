@@ -7,12 +7,16 @@ public class Shooting : MonoBehaviour
     public KeyCode Fire1 = KeyCode.Alpha1;
 
     public float bulletForce = 20f;
+    public float bulletCooldown = 0.5f;
+    public float currentCooldown = 0f;
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(Fire1))
+        currentCooldown -= Time.deltaTime;
+        if (Input.GetKeyDown(Fire1) && currentCooldown <= 0)
         {
+            currentCooldown = bulletCooldown;
             Shoot();
         }
     }

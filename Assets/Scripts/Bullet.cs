@@ -4,11 +4,23 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    public GameObject bullet;
     public GameObject hitEffect;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void onCollisionEnter3D(Collision collision)
+    public float activeTime = 3f;
+
+    void Update()
     {
-        
+        activeTime -= Time.deltaTime;
+
+        if (activeTime <= 0) Destroy(gameObject);
+    }
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void OnCollisionEnter(Collision collision)
+    {
+        GameObject effect = Instantiate(hitEffect, transform.position, Quaternion.identity);
+        Destroy(effect, 5f);
+        Destroy(gameObject);
+
     }
 
 }
