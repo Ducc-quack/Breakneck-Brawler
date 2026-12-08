@@ -17,7 +17,7 @@ public class energyManager : MonoBehaviour
     void Update()
     {
         currentEnergy = Mathf.Clamp(currentEnergy, 0, maxEnergy);
-        currentEnergy += Time.deltaTime * 2;
+        currentEnergy += Time.deltaTime * 10;
         energyMeter.value = currentEnergy;
     }
     // Update is called once per frame
