@@ -1,11 +1,8 @@
 using UnityEngine;
-using TMPro;
-using System.Threading.Tasks;
 
 public class SwingShow : MonoBehaviour
 {
     public GameObject Swing;
-    public playerMelee playerMelee;
     public bool isSwinging;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

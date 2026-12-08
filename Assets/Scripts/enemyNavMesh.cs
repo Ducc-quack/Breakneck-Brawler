@@ -3,12 +3,18 @@ using UnityEngine.AI;
 
 public class enemyNavMesh : MonoBehaviour
 {
+    public float enemySpeed;
     public NavMeshAgent agent;
     public GameObject player;
     public LayerMask playerLayer;
     public bool playerTooClose, playerTooFar;
 
     public float maxRange, minRange;
+
+    void Start()
+    {
+        agent.speed = enemySpeed;
+    }
 
     // Update is called once per frame
     void Update()
@@ -32,12 +38,12 @@ public class enemyNavMesh : MonoBehaviour
     }
     void BackUp()
     {
-        Vector3 dirAwayFromPlayer = (transform.position - player.transform.position);
+        Vector3 dirAwayFromPlayer = (transform.position - player.transform.position).normalized;
         Vector3 retreatPos = transform.position + dirAwayFromPlayer * 5f;
 
         if (NavMesh.SamplePosition(retreatPos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
         {
-            agent.SetDestination(player.transform.position);
+            agent.SetDestination(hit.position);
         }
     }
 }
