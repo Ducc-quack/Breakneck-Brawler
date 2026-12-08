@@ -22,11 +22,15 @@ public class playerController : MonoBehaviour
     private Vector3 movement;
     private Vector3 mousePos;
     public Rigidbody rb;
-
+    public bool isThrown;
+    public float wallBounceForce;
+    public float wallRecoveryTime;
+    public playerHealthManager playerHealthManager;
 
     // Update is called once per frame
     async Task Update()
     {
+        if (isThrown == true) return;
         currentDashCooldown -= Time.deltaTime;
 
         if (Input.GetKeyDown(dashKey) && !isDashing && currentDashCooldown <= 0 && energyManager.currentEnergy > energyCost)
@@ -64,11 +68,33 @@ public class playerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.MovePosition(rb.position + movement * Speed * Time.fixedDeltaTime);
+        if (isThrown == true) return;
+        rb.linearVelocity = new Vector3(movement.x * Speed, rb.linearVelocity.y, movement.z * Speed);
 
         Vector3 lookDirection = mousePos - transform.position;
         lookDirection.y = 0f;
-        Quaternion angle = Quaternion.LookRotation(lookDirection);
-        rb.rotation = angle;
+
+        if (lookDirection.sqrMagnitude > 0.001f)
+        {
+            float targetYAngle = Quaternion.LookRotation(lookDirection).eulerAngles.y;
+            rb.MoveRotation(Quaternion.Euler(0f, targetYAngle, 0f));
+        }
     }
+
+     async Task OnCollisionEnter(Collision collision)
+    {
+        if (isThrown == true && collision.gameObject.CompareTag("Wall"))
+        {
+            Vector3 wallNormal = collision.contacts[0].normal;
+            wallNormal.y = 0f;
+            wallNormal.Normalize();
+            playerHealthManager.playerTakeDamage();
+            rb.linearVelocity = Vector3.zero;
+            rb.AddForce(wallNormal * wallBounceForce, ForceMode.Impulse);
+
+            await Awaitable.WaitForSecondsAsync(wallRecoveryTime);
+            isThrown = false;
+            
+        }
+    }   
 }
