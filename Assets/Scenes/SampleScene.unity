@@ -2724,8 +2724,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d346a52ef9cd9c46af0b51d28677b6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ThrowForce: 30
+  ThrowForce: 50
   isThrowing: 0
+  grabRange: 2
+  maxDashDuration: 1
+  dashSpeed: 150
   enemyNavMesh: {fileID: 1980456384}
   player: {fileID: 1752334147}
   enemy: {fileID: 1980456374}
@@ -3131,7 +3134,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2096322952
 RectTransform:
   m_ObjectHideFlags: 0

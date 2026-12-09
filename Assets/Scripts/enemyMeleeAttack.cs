@@ -22,7 +22,7 @@ public class enemyMeleeAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!enemyNavMesh.playerTooClose && enemyNavMesh.playerTooFar && currentCooldown <= 0)
+        if (!enemyNavMesh.playerTooClose && enemyNavMesh.playerTooFar && currentCooldown <= 0 && !enemyThrow.isThrowing && enemyNavMesh.currentDashTimer > 0)
         {
             Attack();
         }
