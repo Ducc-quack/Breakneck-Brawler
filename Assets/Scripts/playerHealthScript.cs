@@ -7,6 +7,7 @@ public class playerHealthManager : MonoBehaviour
     public float hitPeriod;
     public float hitTimer; 
     private Renderer[] renderers;
+    public DeathScreenManager deathScreenManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,7 +41,7 @@ public class playerHealthManager : MonoBehaviour
     {
         if (isHit == true)
         {
-            Destroy(gameObject);
+            deathScreenManager.ShowDeathScreen();
         }
         else
         {

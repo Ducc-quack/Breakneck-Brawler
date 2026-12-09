@@ -9,6 +9,8 @@ public class enemyNavMesh : MonoBehaviour
     public GameObject player;
     public LayerMask playerLayer;
     public bool playerTooClose, playerTooFar;
+    public float chargeUpTimer;
+    public float currentChargeTime;
     public float dashTimer;
     public float currentDashTimer;  
     public float maxRange, minRange;
@@ -17,6 +19,7 @@ public class enemyNavMesh : MonoBehaviour
     void Start()
     {
         agent.speed = enemySpeed;
+        currentChargeTime = chargeUpTimer;
         currentDashTimer = dashTimer;
     }
 
@@ -41,10 +44,22 @@ public class enemyNavMesh : MonoBehaviour
 
         if (currentDashTimer <= 0)
         {
-            enemyThrow.DashThrow();
-            currentDashTimer = dashTimer;
+            currentChargeTime -= Time.deltaTime;
+            agent.isStopped = true;
+            if (currentChargeTime <= 0)
+            {
+                agent.isStopped = false;
+                ThrowAttackActivate();
+            } 
         }
 
+    }
+
+    void ThrowAttackActivate()
+    {
+        enemyThrow.DashThrow();
+        currentDashTimer = dashTimer;
+        currentChargeTime = chargeUpTimer;
     }
 
     void MiddleDistance()
