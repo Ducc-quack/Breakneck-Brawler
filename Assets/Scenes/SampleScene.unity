@@ -1696,7 +1696,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1368866080}
   m_Layer: 7
-  m_Name: GameObject
+  m_Name: Swing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2009,6 +2009,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d23ad3ccacc3589479dbdf3f17ca540a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shooting: {fileID: 0}
   playerCamera: {fileID: 330585545}
   walkSpeed: 5
   dashSpeed: 25
@@ -2154,14 +2155,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3093976a725961448841c98360278c69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isCharging: 0
   bulletOrigin: {fileID: 1126447201}
   bulletPrefab: {fileID: 5783704945176956925, guid: 7715d7bccac8556498879639a72844d2, type: 3}
+  bigBullet: {fileID: 8448899174176781929, guid: fe3ec219db8e29f4eb505a76168dd0c2, type: 3}
   Fire1: 49
+  timesPressed: 0
+  doubleShotTime: 0.35
+  currentShotTime: 0
   bulletForce: 20
+  bigBulletForce: 40
   bulletCooldown: 0.25
   currentCooldown: 0
   energyCost: 25
   energyManager: {fileID: 1752334157}
+  chargeEffect: {fileID: 1378826957159690773, guid: e40e6445904eee447b4a01b13ba8c1d1, type: 3}
+  chargeTime: 0.4
+  bigChargeTime: 0.75
+  currentChargeTime: 0
 --- !u!114 &1752334156
 MonoBehaviour:
   m_ObjectHideFlags: 0

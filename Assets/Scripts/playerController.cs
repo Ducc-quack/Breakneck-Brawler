@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class playerController : MonoBehaviour
 {
+    public Shooting shooting;
     public Camera playerCamera;
     public float walkSpeed;
     public float dashSpeed;
@@ -22,9 +23,15 @@ public class playerController : MonoBehaviour
     public float wallRecoveryTime;
     public playerHealthManager playerHealthManager;
 
+    void Start()
+    {
+        shooting = GetComponent<Shooting>();
+    }
+
     // Update is called once per frame
     async Task Update()
     {
+        if (shooting.isCharging) return;
         if (isThrown == true) return;
         currentDashCooldown -= Time.deltaTime;
 
@@ -47,8 +54,8 @@ public class playerController : MonoBehaviour
         }
 
         Vector3 scaledMouse = Input.mousePosition;
-        scaledMouse.x = (Input.mousePosition.x / Screen.width) * playerCamera.targetTexture.width;
-        scaledMouse.y = (Input.mousePosition.y / Screen.height) * playerCamera.targetTexture.height;
+        scaledMouse.x = Input.mousePosition.x / Screen.width * playerCamera.targetTexture.width;
+        scaledMouse.y = Input.mousePosition.y / Screen.height * playerCamera.targetTexture.height;
 
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.z = Input.GetAxisRaw("Vertical");
@@ -63,6 +70,11 @@ public class playerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (shooting.isCharging)
+        {
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+            return;
+        }
         if (isThrown == true) return;
         rb.linearVelocity = new Vector3(movement.x * Speed, rb.linearVelocity.y, movement.z * Speed);
 

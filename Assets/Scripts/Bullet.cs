@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -28,6 +26,7 @@ public class Bullet : MonoBehaviour
             
         }
         Destroy(effect, 5f);
+        Debug.Log("Bullet hit" + collision.gameObject.name + "on layer" + LayerMask.LayerToName(collision.gameObject.layer));
         Destroy(gameObject);
 
     }
