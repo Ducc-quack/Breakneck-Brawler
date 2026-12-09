@@ -2317,7 +2317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.25868002, g: 0.61555064, b: 0.89199996, a: 1}
+  m_Color: {r: 0, g: 0.5295456, b: 0.932, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2579,7 +2579,7 @@ Transform:
   m_GameObject: {fileID: 1980456374}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.5, y: 0.5, z: 5}
+  m_LocalPosition: {x: 10, y: 0.5, z: 10}
   m_LocalScale: {x: 0.75, y: 1.5, z: 0.75}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2657,8 +2657,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cf425f9be3238f41a833bc462c9cc59, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turnSpeed: 45
-  enemySpeed: 1.5
+  turnSpeed: 2
+  enemySpeed: 3
   agent: {fileID: 1980456380}
   player: {fileID: 1752334147}
   playerLayer:
@@ -2668,7 +2668,7 @@ MonoBehaviour:
   playerTooFar: 0
   chargeUpTimer: 2
   currentChargeTime: 0
-  dashTimer: 5
+  dashTimer: 3
   currentDashTimer: 0
   maxRange: 1.75
   minRange: 1.25
