@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Spear : MonoBehaviour
 {
+    public EnemySpears enemySpears;
     public GameObject hitEffect;
     public float activeTime = 3f;
     public int attackDamage = 2;
@@ -15,9 +16,10 @@ public class Spear : MonoBehaviour
     void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Enemy")) return;
-        if (collision.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player") || collision.transform.root.CompareTag("Player"))
         {
-            if (collision.gameObject.TryGetComponent(out playerHealthManager health))
+            playerHealthManager health = collision.gameObject.GetComponentInParent<playerHealthManager>();
+            if (health != null)
             {
                 health.playerTakeDamage(attackDamage);    
             }            
