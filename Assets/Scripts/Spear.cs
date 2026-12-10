@@ -4,7 +4,7 @@ public class Spear : MonoBehaviour
 {
     public GameObject hitEffect;
     public float activeTime = 3f;
-    public int attackDamage = 20;
+    public int attackDamage = 2;
     void Update()
     {
         activeTime -= Time.deltaTime;
@@ -19,7 +19,7 @@ public class Spear : MonoBehaviour
         {
             if (collision.gameObject.TryGetComponent(out playerHealthManager health))
             {
-                health.playerTakeDamage();    
+                health.playerTakeDamage(attackDamage);    
             }            
         }
 

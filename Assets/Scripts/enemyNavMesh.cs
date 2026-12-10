@@ -81,12 +81,7 @@
         }
         void BackUp()
         {
-            currentDashTimer -= Time.deltaTime;
-            if (currentDashTimer <= 0)
-            {
-                DashGrab();
-            }
-            else {agent.isStopped = false;
+            agent.isStopped = false;
             Vector3 dirAwayFromPlayer = (transform.position - player.transform.position).normalized;
             Vector3 retreatPos = transform.position + dirAwayFromPlayer * 5f;
             agent.updateRotation = true;
@@ -94,7 +89,8 @@
             if (NavMesh.SamplePosition(retreatPos, out NavMeshHit hit, 5f, NavMesh.AllAreas))
             {
                 agent.SetDestination(hit.position);
-            }}
+            }
+            
         }
 
         void DashGrab()

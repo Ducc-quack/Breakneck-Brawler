@@ -19,6 +19,7 @@ public class playerController : MonoBehaviour
     private Vector3 mousePos;
     public Rigidbody rb;
     public bool isThrown;
+    public int thrownDamage;
     public float wallBounceForce;
     public float wallRecoveryTime;
     public playerHealthManager playerHealthManager;
@@ -95,7 +96,7 @@ public class playerController : MonoBehaviour
             Vector3 wallNormal = collision.contacts[0].normal;
             wallNormal.y = 0f;
             wallNormal.Normalize();
-            playerHealthManager.playerTakeDamage();
+            playerHealthManager.playerTakeDamage(thrownDamage);
             rb.linearVelocity = Vector3.zero;
             rb.AddForce(wallNormal * wallBounceForce, ForceMode.Impulse);
 

@@ -30,6 +30,7 @@ public class Shooting : MonoBehaviour
         currentCooldown -= Time.deltaTime;
         if (Input.GetKeyDown(Fire1) && currentCooldown <= 0 && energyManager.currentEnergy > energyCost)
         {
+            energyManager.LoseEnergy(energyCost);
             if (!isCharging)
             {
                 isCharging = true;
@@ -66,7 +67,6 @@ public class Shooting : MonoBehaviour
 
     void Shooted()
     {
-        energyManager.LoseEnergy(energyCost);
     }
 
     void Shoot()
