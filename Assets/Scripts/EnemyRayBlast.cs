@@ -19,10 +19,15 @@ public class EnemyRayBlast : MonoBehaviour
     public int damagePerSecond;
     public float warningWidth;
     public float blastWidth;
+    public LineRenderer coreLineRenderer;
+    [Range(0.1f, 0.9f)]
+    public float coreWitdthRatio = 0.4f;
     public LineRenderer lineRenderer;
     public float currentCooldown;
     public bool isAttacking = false;
     public float damageTickTimer;
+    public float ticksPerSecond = 5f;
+    public float blastTurnSpeed = 25;
     private Vector3 lockedDirection;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,6 +35,8 @@ public class EnemyRayBlast : MonoBehaviour
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.positionCount = 2;
         lineRenderer.enabled = false;
+        coreLineRenderer.positionCount = 2;
+        coreLineRenderer.enabled = false;
         currentCooldown = cooldown;
     }
 
@@ -49,20 +56,17 @@ public class EnemyRayBlast : MonoBehaviour
     IEnumerator RayBlastRoutine()
     { 
         isAttacking = true;
-        lineRenderer.enabled = true;
+        SetBeamsEnabled(true);
 
         SetBeamWidth(warningWidth);
         float timer  = chargeTime;
         while (timer > 0f)
         {
             timer -= Time.deltaTime;
-            Vector3 targetPos = player.position + aimOffset;
-            lockedDirection = (targetPos - beamOrigin.position).normalized;
+            lockedDirection = (player.position + aimOffset - beamOrigin.position).normalized;
             UpdateBeamVisuals(lockedDirection);
             yield return null;
         }
-
-        yield return new WaitForSeconds(lockOnTime);
 
         SetBeamWidth(blastWidth);
         timer = blastDuration;
@@ -72,10 +76,15 @@ public class EnemyRayBlast : MonoBehaviour
             timer -= Time.deltaTime;
             damageTickTimer -= Time.deltaTime;
 
+            float pulse = blastWidth + Mathf.Sin(Time.time * 40f) * (blastWidth * 0.12f);
+            SetBeamWidth(pulse);
+            Vector3 targetDir = (player.position + aimOffset - beamOrigin.position).normalized;
+            lockedDirection = Vector3.RotateTowards(lockedDirection, targetDir, blastTurnSpeed * Mathf.Deg2Rad * Time.deltaTime, 0f).normalized;
+
             if (damageTickTimer <= 0f)
             {
                 FireBeamFrame(lockedDirection);
-                damageTickTimer = 1f;
+                damageTickTimer = 1f / ticksPerSecond;
             }
             else
             {
@@ -84,16 +93,26 @@ public class EnemyRayBlast : MonoBehaviour
             yield return null;
         }
 
-        lineRenderer.enabled = false;
+        SetBeamsEnabled(false);
         currentCooldown = cooldown;
         isAttacking = false;
+    }
+
+
+     void SetBeamsEnabled(bool state)
+    {
+        lineRenderer.enabled = state;
+        if (coreLineRenderer != null) coreLineRenderer.enabled = state;
     }
 
     void UpdateBeamVisuals(Vector3 direction)
     {
         Vector3 startPos = beamOrigin.position;
+        Vector3 endPos = startPos + direction * maxRange;
         lineRenderer.SetPosition(0, startPos);
-        lineRenderer.SetPosition(1, startPos + direction * maxRange);
+        lineRenderer.SetPosition(1, endPos);
+        coreLineRenderer.SetPosition(0, startPos);
+        coreLineRenderer.SetPosition(1, endPos);
     }
     
     void FireBeamFrame (Vector3 direction)
@@ -115,5 +134,8 @@ public class EnemyRayBlast : MonoBehaviour
     {
         lineRenderer.startWidth = width;
         lineRenderer.endWidth = width;
+        float coreWidth = width * coreWitdthRatio;
+        coreLineRenderer.startWidth = coreWidth;
+        coreLineRenderer.endWidth = coreWidth;
     }
 }

@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class EnemySpears : MonoBehaviour
 {
+    public EnemyRayBlast enemyRayBlast;
     public Transform player;
     public Vector3 aimOffset = new Vector3(0, 1f, 0);
     private List<GameObject> activeSpears = new List<GameObject>();
@@ -24,6 +25,7 @@ public class EnemySpears : MonoBehaviour
     {
         if (!isCharging && !isFiring)
         {    
+            if (enemyRayBlast.isAttacking) return;
             currentCooldown -= Time.deltaTime;
             if (currentCooldown <= 0f)
             {
@@ -58,6 +60,15 @@ public class EnemySpears : MonoBehaviour
             Rigidbody rb = spear.GetComponent<Rigidbody>();
             if (rb != null) rb.isKinematic = true;
 
+            Collider spearCol = spear.GetComponent<Collider>();
+            if (spearCol != null)
+            {
+                spearCol.enabled = false;
+                foreach (Collider enemyCol in GetComponentsInChildren<Collider>())
+                {
+                    Physics.IgnoreCollision(spearCol, enemyCol);
+                }
+            }
             activeSpears.Add(spear);
         }
     }
@@ -85,10 +96,13 @@ public class EnemySpears : MonoBehaviour
     void LaunchSpear(GameObject spear)
     {
         spear.transform.SetParent(null);
+        Collider spearCol = spear.GetComponent<Collider>();
+        if (spearCol != null) spearCol.enabled = true;
         Rigidbody rb = spear.GetComponent<Rigidbody>();
         if (rb != null)
         {
             rb.isKinematic = false;
+            spear.GetComponent<Spear>().isLaunched = true;
             rb.AddForce(spear.transform.forward * spearForce, ForceMode.Impulse);
         }
     }

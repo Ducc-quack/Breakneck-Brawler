@@ -16,11 +16,13 @@
         void Start()
         {
             agent.speed = enemySpeed;
+            agent.updateRotation = false;
         }
 
         // Update is called once per frame
         void Update()
         {
+            RotateToPlayer();
             if (enemySpears.isFiring == true) return;
             if (enemySpears.isCharging == true) return;
             playerTooFar = Physics.CheckSphere(transform.position, maxRange, playerLayer);
@@ -39,7 +41,6 @@
         void MiddleDistance()
         {
             agent.isStopped = false;        
-            agent.updateRotation = false;
 
             Vector3 dirToPlayer = (player.transform.position - transform.position).normalized;
             dirToPlayer.y = 0f;
