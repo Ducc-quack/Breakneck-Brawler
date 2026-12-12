@@ -149,8 +149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5868331b0e92afa49b6146ad107fbf81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemySpears: {fileID: 0}
   hitEffect: {fileID: 2576499830642234295, guid: d84920fabc0583e47b63ca74a8d57048, type: 3}
   activeTime: 3
-  attackDamage: 2
+  attackDamage: 1
   isLaunched: 0

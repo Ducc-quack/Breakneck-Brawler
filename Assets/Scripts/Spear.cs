@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Spear : MonoBehaviour
 {
-    public EnemySpears enemySpears;
+    private EnemySpears enemySpears;
     public GameObject hitEffect;
     public float activeTime = 3f;
     public int attackDamage = 2;

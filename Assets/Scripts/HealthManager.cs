@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 public class HealthManager : MonoBehaviour
 {
+    public DeathScreenManager deathScreenManager;
     public int maxHealth;
     public int currentHealth;
     public Slider healthBar;
@@ -26,6 +27,7 @@ public class HealthManager : MonoBehaviour
         if (currentHealth <= 0)
         {
             Destroy(gameObject);
+            deathScreenManager.enemiesInLevel -= 1;
             healthObj.SetActive(false);
         }
     }
