@@ -17,30 +17,40 @@ public class playerController : MonoBehaviour
     public energyManager energyManager;
     private Vector3 movement;
     private Vector3 mousePos;
+    private Vector3 dashDirection;
     public Rigidbody rb;
     public bool isThrown;
     public int thrownDamage;
     public float wallBounceForce;
     public float wallRecoveryTime;
     public playerHealthManager playerHealthManager;
+    public Animator animator;
 
     void Start()
     {
         shooting = GetComponent<Shooting>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
     async Task Update()
     {
-        if (shooting.isCharging) return;
-        if (isThrown == true) return;
+        if (shooting.isCharging || isThrown)
+        {
+            animator.SetBool("isWalking", false);
+            animator.SetBool("isDashing", false); 
+            return;
+        }
         currentDashCooldown -= Time.deltaTime;
 
         if (Input.GetKeyDown(dashKey) && !isDashing && currentDashCooldown <= 0 && energyManager.currentEnergy > energyCost)
         {
+            dashDirection = movement.sqrMagnitude > 0.01f ? movement : transform.forward;
+            animator.SetBool("isDashing", true);
             isDashing = true;
             await Awaitable.WaitForSecondsAsync(dashLength);
             isDashing = false;
+            animator.SetBool("isDashing", false);
             energyManager.LoseEnergy(energyCost);
             currentDashCooldown = dashCooldown;
         }
@@ -61,6 +71,9 @@ public class playerController : MonoBehaviour
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.z = Input.GetAxisRaw("Vertical");
         movement.Normalize();
+
+        bool isWalking = movement.sqrMagnitude > 0.01f && !isDashing;
+        animator.SetBool("isWalking", isWalking);
         Plane floor = new Plane (Vector3.up, transform.position);
         Ray cameraRay = playerCamera.ScreenPointToRay(scaledMouse);
         if (floor.Raycast(cameraRay, out float hitDistance))
@@ -77,9 +90,10 @@ public class playerController : MonoBehaviour
             return;
         }
         if (isThrown == true) return;
-        rb.linearVelocity = new Vector3(movement.x * Speed, rb.linearVelocity.y, movement.z * Speed);
+        Vector3 moveDirection = isDashing ? dashDirection : movement;
+        rb.linearVelocity = new Vector3(moveDirection.x * Speed, rb.linearVelocity.y, moveDirection.z * Speed);
 
-        Vector3 lookDirection = mousePos - transform.position;
+        Vector3 lookDirection = isDashing  ? dashDirection : (mousePos - transform.position);
         lookDirection.y = 0f;
 
         if (lookDirection.sqrMagnitude > 0.001f)
