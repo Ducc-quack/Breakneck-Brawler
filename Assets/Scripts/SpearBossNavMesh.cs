@@ -9,7 +9,7 @@
         public GameObject player;
         public LayerMask playerLayer;
         public bool playerTooClose, playerTooFar;
-
+        public Animator animator;
         public float maxRange, minRange;
         public EnemySpears enemySpears;
 
@@ -17,11 +17,13 @@
         {
             agent.speed = enemySpeed;
             agent.updateRotation = false;
+            animator = GetComponentInChildren<Animator>();
         }
 
         // Update is called once per frame
         void Update()
         {
+            UpdateAnimations();
             RotateToPlayer();
             if (enemySpears.isFiring == true) return;
             if (enemySpears.isCharging == true) return;
@@ -79,5 +81,11 @@
                 Quaternion lookRotation = Quaternion.LookRotation(direction);
                 transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, turnSpeed * Time.deltaTime);
             }
+        }
+
+        void UpdateAnimations()
+        {
+            animator.SetFloat("Speed", agent.velocity.magnitude);
+            animator.SetBool("isCharging", enemySpears.isCharging);
         }
     }

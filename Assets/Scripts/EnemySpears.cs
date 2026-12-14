@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class EnemySpears : MonoBehaviour
 {
+    public Animator animator;   
     public EnemyRayBlast enemyRayBlast;
     public Transform player;
     public Vector3 aimOffset = new Vector3(0, 1f, 0);
@@ -51,6 +52,7 @@ public class EnemySpears : MonoBehaviour
     void StartCharge()
     {
         isCharging = true;
+        animator.SetBool("isCharging", true);
         currentChargeTime = chargeTime;
         activeSpears.Clear();
 
@@ -92,6 +94,7 @@ public class EnemySpears : MonoBehaviour
         activeSpears.Clear();
         currentCooldown = spearCooldown;
         isFiring = false;
+        animator.SetBool("isCharging", false);
     }
     void LaunchSpear(GameObject spear)
     {

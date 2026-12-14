@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class EnemyRayBlast : MonoBehaviour
 {
+    public Animator animator;
     public playerHealthManager playerHealthManager;
     public EnemySpears enemySpears;
     public Transform player;
@@ -56,6 +57,7 @@ public class EnemyRayBlast : MonoBehaviour
     IEnumerator RayBlastRoutine()
     { 
         isAttacking = true;
+        animator.SetBool("isCharging", true);
         SetBeamsEnabled(true);
 
         SetBeamWidth(warningWidth);
@@ -94,6 +96,7 @@ public class EnemyRayBlast : MonoBehaviour
         }
 
         SetBeamsEnabled(false);
+        animator.SetBool("isCharging", false);
         currentCooldown = cooldown;
         isAttacking = false;
     }
