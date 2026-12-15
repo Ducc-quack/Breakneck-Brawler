@@ -9,12 +9,15 @@
         public GameObject player;
         public LayerMask playerLayer;
         public bool playerTooClose, playerTooFar;
+        public bool isDashing;
+        public bool isDashPunching;
         public float chargeUpTimer;
         public float currentChargeTime;
         public float dashTimer;
         public float currentDashTimer;  
         public float maxRange, minRange;
         public enemyThrow enemyThrow;
+        public Animator animator;
 
         void Start()
         {
@@ -26,6 +29,7 @@
         // Update is called once per frame
         void Update()
         {
+            UpdateAnimations();
             if (enemyThrow.isThrowing == true) return;
             playerTooFar = Physics.CheckSphere(transform.position, maxRange, playerLayer);
             playerTooClose = Physics.CheckSphere(transform.position, minRange, playerLayer);
@@ -45,6 +49,7 @@
             }
             else
             {
+                isDashPunching = false;
                 agent.isStopped = false;
                 agent.SetDestination(player.transform.position);        
                 agent.updateRotation = true;
@@ -101,6 +106,7 @@
             RotateToPlayer();
             if (currentChargeTime <= 0)
             {
+                isDashPunching = false;
                 agent.isStopped = false;
                 ThrowAttackActivate();
             } 
@@ -115,5 +121,12 @@
                 Quaternion lookRotation = Quaternion.LookRotation(direction);
                 transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, turnSpeed * Time.deltaTime);
             }
+        }
+        
+        void UpdateAnimations()
+        {
+            animator.SetFloat("Speed", agent.velocity.magnitude);
+            animator.SetBool("isDashPunching", isDashPunching);
+            animator.SetBool("isDashing", isDashing);
         }
     }

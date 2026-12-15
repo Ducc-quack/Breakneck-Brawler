@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Threading;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,6 +18,8 @@ public class enemyThrow : MonoBehaviour
     public IEnumerator StartDashThrow()
     {
         isThrowing = true;
+        enemyNavMesh.isDashing = true;
+        enemyNavMesh.isDashPunching = true;
         Vector3 enemyForward = enemy.transform.forward;
         float enemySpeed = enemyNavMesh.agent.speed;
         float timer = 0f;
